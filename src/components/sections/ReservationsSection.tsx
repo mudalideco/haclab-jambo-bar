@@ -7,13 +7,12 @@ export default function ReservationsSection() {
   return (
     <section className="relative py-20 md:py-28 overflow-hidden">
       {/* Background */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80')",
-        }}
-      >
+      <div className="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80"
+          alt="Jambo Bar and Restaurant elegant dining table setting"
+          className="w-full h-full object-cover"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/85 to-background/95" />
         <div className="absolute inset-0 bg-background/60" />
       </div>
@@ -66,7 +65,7 @@ export default function ReservationsSection() {
           </div>
 
           <p className="text-foreground-muted text-xs mt-6">
-            Walk-ins always welcome • Groups of 6+ please call ahead
+            Walk-ins always welcome &bull; Groups of 6+ please call ahead
           </p>
         </motion.div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { UtensilsCrossed, Heart, Clock } from "lucide-react";
+import { UtensilsCrossed, Heart, Clock, MapPin } from "lucide-react";
 
 const highlights = [
   {
@@ -12,7 +12,7 @@ const highlights = [
   {
     icon: Heart,
     title: "Warm Hospitality",
-    desc: "&lsquo;Jambo&rsquo; means welcome. We treat every guest like family.",
+    desc: "'Jambo' means welcome. We treat every guest like family.",
   },
   {
     icon: Clock,
@@ -20,6 +20,26 @@ const highlights = [
     desc: "Serving from 9:00 AM to 10:00 PM, every day of the week.",
   },
 ];
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.15,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
 
 export default function AboutSection() {
   return (
@@ -34,18 +54,28 @@ export default function AboutSection() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7 }}
           >
-            <div className="aspect-[4/5] rounded-2xl overflow-hidden">
-              <div
-                className="w-full h-full bg-cover bg-center"
-                style={{
-                  backgroundImage:
-                    "url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=80')",
-                }}
+            <div className="aspect-[4/5] rounded-2xl overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=80"
+                alt="Jambo Bar and Restaurant exterior entrance on Ggaba Road, Makindye"
+                className="w-full h-full object-cover"
               />
             </div>
             {/* Decorative element */}
             <div className="absolute -bottom-4 -right-4 w-32 h-32 border-2 border-primary/30 rounded-xl -z-10 hidden md:block" />
             <div className="absolute -top-4 -left-4 w-24 h-24 bg-primary/10 rounded-xl -z-10 hidden md:block" />
+
+            {/* Floating badge */}
+            <motion.div
+              className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm text-foreground px-4 py-2 rounded-full shadow-lg flex items-center gap-2 text-xs font-medium border border-border/50"
+              initial={{ opacity: 0, scale: 0 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.6, type: "spring", stiffness: 200 }}
+            >
+              <MapPin size={12} className="text-primary" />
+              <span>Opposite Total Energies Station</span>
+            </motion.div>
           </motion.div>
 
           {/* Content */}
@@ -71,29 +101,36 @@ export default function AboutSection() {
 
             <p className="text-foreground-muted leading-relaxed text-base md:text-lg">
               Nestled along Ggaba Road in the heart of Makindye, Jambo
-              Bar and Restaurant is your home away from home. We bring
-              together the bold flavours of Uganda with a relaxed,
-              welcoming atmosphere that keeps our guests coming back.
+              Bar and Restaurant is your home away from home. Founded by
+              <span className="text-foreground font-medium"> John Wasswa</span>,
+              our family-owned spot brings together the bold flavours of
+              Uganda with a relaxed, welcoming atmosphere that keeps our
+              guests coming back.
             </p>
 
             <p className="text-foreground-muted leading-relaxed">
-              Whether you are here for a hearty meal, a cold drink with
-              friends, or a quiet evening out, our team is dedicated to
-              making every visit special. From our kitchen to your table
-              — every dish tells a story of tradition, quality, and
-              care.
+              John opened Jambo in 2020 with a simple vision — to create
+              a place where neighbours become friends and every meal
+              feels like a celebration. Whether you are here for a
+              hearty meal, a cold drink with friends, or a quiet evening
+              out, our team is dedicated to making every visit special.
             </p>
 
-            {/* Highlights */}
-            <div className="grid sm:grid-cols-3 gap-4 mt-4">
-              {highlights.map((item, i) => (
+            {/* Highlights with stagger + hover */}
+            <motion.div
+              className="grid sm:grid-cols-3 gap-4 mt-4"
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >
+              {highlights.map((item) => (
                 <motion.div
                   key={item.title}
-                  className="bg-surface/50 rounded-xl p-4 border border-border/50"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.1 * i }}
+                  className="bg-surface/50 rounded-xl p-4 border border-border/50 cursor-default"
+                  variants={cardVariants}
+                  whileHover={{ scale: 1.03, y: -3 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 15 }}
                 >
                   <item.icon className="text-primary mb-2" size={20} />
                   <h3 className="text-sm font-semibold mb-1">
@@ -104,7 +141,7 @@ export default function AboutSection() {
                   </p>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

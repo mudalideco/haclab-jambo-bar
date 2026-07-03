@@ -6,10 +6,10 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 
 const stats = [
-  { value: 12, suffix: "+", label: "Years Serving" },
-  { value: 150, suffix: "+", label: "Menu Items" },
-  { value: 50000, suffix: "+", label: "Happy Customers" },
-  { value: 4.8, suffix: "", label: "Google Rating", decimal: true },
+  { value: 5, suffix: "+", label: "Years Serving" },
+  { value: 50, suffix: "+", label: "Menu Items" },
+  { value: 1000, suffix: "+", label: "Happy Customers" },
+  { value: 4.8, suffix: "", label: "Google Rating", decimal: true, prefix: "★ " },
 ];
 
 function StatCard({
@@ -17,11 +17,13 @@ function StatCard({
   suffix,
   label,
   decimal,
+  prefix,
 }: {
   value: number;
   suffix: string;
   label: string;
   decimal?: boolean;
+  prefix?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -34,6 +36,7 @@ function StatCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
+      whileHover={{ scale: 1.05, y: -4 }}
     >
       <div className="text-3xl md:text-5xl font-bold text-primary mb-2 font-[var(--font-heading)]">
         {isInView && (
@@ -42,6 +45,7 @@ function StatCard({
             duration={2.5}
             decimals={decimal ? 1 : 0}
             suffix={suffix}
+            prefix={prefix || ""}
           />
         )}
       </div>

@@ -38,6 +38,26 @@ const dishes = [
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
+
 export default function SignatureDishes() {
   return (
     <section className="section-padding bg-background-alt">
@@ -66,22 +86,28 @@ export default function SignatureDishes() {
           </p>
         </motion.div>
 
-        {/* Dishes Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {dishes.map((dish, i) => (
+        {/* Dishes Grid with stagger */}
+        <motion.div
+          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+        >
+          {dishes.map((dish) => (
             <motion.div
               key={dish.name}
-              className="group relative bg-surface rounded-xl overflow-hidden border border-border/40 hover:border-primary/30 transition-all duration-500"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 * i }}
+              className="group relative bg-surface rounded-xl overflow-hidden border border-border/40 cursor-default"
+              variants={cardVariants}
+              whileHover={{ scale: 1.03, y: -6 }}
+              transition={{ type: "spring", stiffness: 200, damping: 15 }}
             >
               {/* Image */}
-              <div className="aspect-[4/3] overflow-hidden">
-                <div
-                  className="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
-                  style={{ backgroundImage: `url('${dish.image}')` }}
+              <div className="aspect-[4/3] overflow-hidden relative">
+                <img
+                  src={dish.image}
+                  alt={`${dish.name} — ${dish.desc}`}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
               </div>
 
@@ -107,7 +133,7 @@ export default function SignatureDishes() {
               </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

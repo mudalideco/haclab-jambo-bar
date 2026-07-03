@@ -26,6 +26,26 @@ const drinks = [
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.15,
+    },
+  },
+};
+
+const drinkVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
+
 export default function DrinksSection() {
   return (
     <section className="section-padding bg-background-alt">
@@ -57,15 +77,20 @@ export default function DrinksSection() {
               cocktails for a night out — we have it all.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
-              {drinks.map((item, i) => (
+            <motion.div
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2"
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >
+              {drinks.map((item) => (
                 <motion.div
                   key={item.name}
-                  className="flex items-start gap-3 p-4 rounded-xl bg-surface/40 border border-border/40"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.08 * i }}
+                  className="flex items-start gap-3 p-4 rounded-xl bg-surface/40 border border-border/40 cursor-default"
+                  variants={drinkVariants}
+                  whileHover={{ scale: 1.03, y: -3 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 16 }}
                 >
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                     <item.icon className="text-primary" size={20} />
@@ -78,7 +103,7 @@ export default function DrinksSection() {
                   </div>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* Image */}
@@ -89,13 +114,11 @@ export default function DrinksSection() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7 }}
           >
-            <div className="aspect-[4/5] rounded-2xl overflow-hidden">
-              <div
-                className="w-full h-full bg-cover bg-center"
-                style={{
-                  backgroundImage:
-                    "url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800&q=80')",
-                }}
+            <div className="aspect-[4/5] rounded-2xl overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800&q=80"
+                alt="Jambo Bar drinks counter with bottles and glassware"
+                className="w-full h-full object-cover"
               />
             </div>
             <div className="absolute -bottom-4 -right-4 w-32 h-32 border-2 border-primary/30 rounded-xl -z-10 hidden md:block" />

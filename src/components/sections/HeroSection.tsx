@@ -1,25 +1,59 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { Phone, MapPin } from "lucide-react";
 
+const contentVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const childVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: "easeOut" },
+  },
+};
+
 export default function HeroSection() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.3]);
+
   return (
     <section
       id="hero"
+      ref={sectionRef}
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Background Image Overlay */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1920&q=80')",
-        }}
+      {/* Parallax Background Image */}
+      <motion.div
+        className="absolute inset-0"
+        style={{ y: backgroundY }}
       >
+        <img
+          src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1920&q=80"
+          alt="Jambo Bar and Restaurant interior — warm dining atmosphere"
+          className="w-full h-full object-cover"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent" />
-      </div>
+      </motion.div>
 
       {/* Decorative grain */}
       <div
@@ -30,18 +64,19 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Content */}
-      <div className="relative z-10 container-narrow px-5 text-center">
+      {/* Parallax Content */}
+      <motion.div
+        className="relative z-10 container-narrow px-5 text-center"
+        style={{ y: contentY, opacity }}
+      >
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          variants={contentVariants}
+          initial="hidden"
+          animate="visible"
         >
           <motion.span
             className="inline-block text-primary text-sm md:text-base font-medium tracking-[0.2em] uppercase mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            variants={childVariants}
           >
             Welcome to
           </motion.span>
@@ -49,9 +84,7 @@ export default function HeroSection() {
           <motion.h1
             className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight"
             style={{ fontFamily: "var(--font-heading)" }}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            variants={childVariants}
           >
             <span className="text-primary">Jambo</span>
             <br />
@@ -60,9 +93,7 @@ export default function HeroSection() {
 
           <motion.p
             className="text-lg md:text-xl text-foreground-muted max-w-2xl mx-auto mb-8 leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
+            variants={childVariants}
           >
             Where great food meets unforgettable moments. Experience the
             finest local cuisine, ice-cold drinks, and the warmest
@@ -71,9 +102,7 @@ export default function HeroSection() {
 
           <motion.div
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
+            variants={childVariants}
           >
             <a
               href="tel:+256708283828"
@@ -108,7 +137,7 @@ export default function HeroSection() {
             <div className="w-1 h-2 bg-primary/60 rounded-full" />
           </motion.div>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

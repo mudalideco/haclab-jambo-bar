@@ -57,11 +57,12 @@ export default function TestimonialsSection() {
           {testimonials.map((t, i) => (
             <motion.div
               key={t.name}
-              className="bg-surface/40 border border-border/40 rounded-xl p-6 md:p-8 relative"
+              className="bg-surface/40 border border-border/40 rounded-xl p-6 md:p-8 relative cursor-default"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 * i }}
+              whileHover={{ scale: 1.02, y: -4 }}
             >
               <Quote
                 className="absolute top-4 right-4 text-primary/10"

@@ -70,11 +70,12 @@ export default function WhyChooseUs() {
           {reasons.map((item, i) => (
             <motion.div
               key={item.title}
-              className="bg-surface/30 border border-border/40 rounded-xl p-6 hover:border-primary/20 hover:bg-surface/50 transition-all duration-300"
+              className="bg-surface/30 border border-border/40 rounded-xl p-6 cursor-default"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.05 * i }}
+              whileHover={{ scale: 1.03, y: -5 }}
             >
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                 <item.icon className="text-primary" size={24} />

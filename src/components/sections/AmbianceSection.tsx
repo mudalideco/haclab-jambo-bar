@@ -21,6 +21,26 @@ const features = [
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const featureVariants = {
+  hidden: { opacity: 0, x: -20 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
+
 export default function AmbianceSection() {
   return (
     <section className="section-padding bg-background">
@@ -53,15 +73,20 @@ export default function AmbianceSection() {
               celebrating a special occasion.
             </p>
 
-            <div className="flex flex-col gap-4 mt-2">
-              {features.map((item, i) => (
+            <motion.div
+              className="flex flex-col gap-4 mt-2"
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >
+              {features.map((item) => (
                 <motion.div
                   key={item.title}
-                  className="flex items-start gap-4 p-4 rounded-xl bg-surface/30 border border-border/30"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.1 * i }}
+                  className="flex items-start gap-4 p-4 rounded-xl bg-surface/30 border border-border/30 cursor-default"
+                  variants={featureVariants}
+                  whileHover={{ scale: 1.02, x: 4 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 18 }}
                 >
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                     <item.icon className="text-primary" size={20} />
@@ -76,7 +101,7 @@ export default function AmbianceSection() {
                   </div>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* Image */}
@@ -87,13 +112,11 @@ export default function AmbianceSection() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7 }}
           >
-            <div className="aspect-[4/5] rounded-2xl overflow-hidden">
-              <div
-                className="w-full h-full bg-cover bg-center"
-                style={{
-                  backgroundImage:
-                    "url('https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=800&q=80')",
-                }}
+            <div className="aspect-[4/5] rounded-2xl overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=800&q=80"
+                alt="Jambo Bar and Restaurant warm evening ambiance with ambient lighting"
+                className="w-full h-full object-cover"
               />
             </div>
             <div className="absolute -bottom-4 -left-4 w-32 h-32 border-2 border-primary/30 rounded-xl -z-10 hidden md:block" />

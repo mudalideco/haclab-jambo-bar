@@ -52,12 +52,14 @@ export default function MenuPreview() {
           {categories.map((cat, i) => (
             <motion.div
               key={cat.label}
-              className="flex flex-col items-center text-center gap-3 p-6 bg-surface/40 border border-border/40 rounded-xl hover:border-primary/30 hover:bg-surface/60 transition-all duration-300 cursor-pointer group"
+              className="flex flex-col items-center text-center gap-3 p-6 bg-surface/40 border border-border/40 rounded-xl cursor-pointer group"
               custom={i}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
               variants={staggerVariants}
+              whileHover={{ scale: 1.05, y: -4 }}
+              transition={{ type: "spring", stiffness: 250, damping: 15 }}
             >
               <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                 <cat.icon className="text-primary" size={26} />
