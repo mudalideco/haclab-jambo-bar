@@ -2,8 +2,7 @@
 
 import { motion } from "framer-motion";
 import CountUp from "react-countup";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 
 const stats = [
   { value: 5, suffix: "+", label: "Years Serving" },
@@ -11,6 +10,26 @@ const stats = [
   { value: 1000, suffix: "+", label: "Happy Customers" },
   { value: 4.8, suffix: "", label: "Google Rating", decimal: true, prefix: "★ " },
 ];
+
+function useOnScreen(ref: React.RefObject<HTMLElement | null>, rootMargin = "0px") {
+  const [isVisible, setIsVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin, threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref, rootMargin]);
+  return isVisible;
+}
 
 function StatCard({
   value,
@@ -26,7 +45,7 @@ function StatCard({
   prefix?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isVisible = useOnScreen(ref, "-50px");
 
   return (
     <motion.div
@@ -39,7 +58,7 @@ function StatCard({
       whileHover={{ scale: 1.05, y: -4 }}
     >
       <div className="text-3xl md:text-5xl font-bold text-primary mb-2 font-[var(--font-heading)]">
-        {isInView && (
+        {isVisible && (
           <CountUp
             end={value}
             duration={2.5}
@@ -47,6 +66,9 @@ function StatCard({
             suffix={suffix}
             prefix={prefix || ""}
           />
+        )}
+        {!isVisible && (
+          <span className="opacity-0">0</span>
         )}
       </div>
       <p className="text-foreground-muted text-sm uppercase tracking-wider">
