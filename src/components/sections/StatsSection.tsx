@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import CountUp from "react-countup";
-import { useState, useRef, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 
 const stats = [
   { value: 5, suffix: "+", label: "Years Serving" },
@@ -10,26 +10,6 @@ const stats = [
   { value: 1000, suffix: "+", label: "Happy Customers" },
   { value: 4.8, suffix: "", label: "Google Rating", decimal: true, prefix: "★ " },
 ];
-
-function useOnScreen(ref: React.RefObject<HTMLElement | null>, rootMargin = "0px") {
-  const [isVisible, setIsVisible] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin, threshold: 0.1 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref, rootMargin]);
-  return isVisible;
-}
 
 function StatCard({
   value,
@@ -45,7 +25,21 @@ function StatCard({
   prefix?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const isVisible = useOnScreen(ref, "-50px");
+  const [startCount, setStartCount] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 50 && rect.bottom > 0) {
+        setStartCount(true);
+      }
+    };
+    window.addEventListener("scroll", check, { passive: true });
+    check(); // initial check
+    return () => window.removeEventListener("scroll", check);
+  }, []);
 
   return (
     <motion.div
@@ -58,7 +52,7 @@ function StatCard({
       whileHover={{ scale: 1.05, y: -4 }}
     >
       <div className="text-3xl md:text-5xl font-bold text-primary mb-2 font-[var(--font-heading)]">
-        {isVisible && (
+        {startCount ? (
           <CountUp
             end={value}
             duration={2.5}
@@ -66,8 +60,7 @@ function StatCard({
             suffix={suffix}
             prefix={prefix || ""}
           />
-        )}
-        {!isVisible && (
+        ) : (
           <span className="opacity-0">0</span>
         )}
       </div>
