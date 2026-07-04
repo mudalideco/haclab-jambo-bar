@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 /* ─── Jambo Bar & Restaurant Design Tokens ─── */
+/* ─── DEPLOY v3.2 — Full framer-motion animations ─── */
 :root {
   /* Warm bar/restaurant palette */
   --color-primary: #C4933C;
